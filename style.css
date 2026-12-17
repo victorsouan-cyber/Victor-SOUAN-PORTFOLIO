@@ -169,7 +169,7 @@ nav li:hover .dropdown-menu {
 /* --- HERO BANNER EN GRAND FORMAT --- */
 .hero {
   background: linear-gradient(rgba(10, 18, 36, 0.18), rgba(10, 18, 36, 0.28)),
-              url('banniere-geii.png') center/cover no-repeat;
+              url('banniere-geii.jpg') center/cover no-repeat;
   color: #ffffff;
   text-align: center;
   padding: 120px 20px;

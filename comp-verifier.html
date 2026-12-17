@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Compétence VÉRIFIER — SOUAN Victor</title>
+  <meta name="description" content="Preuves de la compétence Vérifier (V.1 à V.2) en BUT 1 GEII.">
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="logoGEII_retina.png" type="image/png">
   <link rel="apple-touch-icon" href="logoGEII_retina.png">
@@ -262,43 +263,30 @@
         </div>
         <span class="badge badge-amber">En cours</span>
       </div>
-      <p class="crit-bilan">
-        <strong>Ce que je maîtrise :</strong> Structurer un protocole de test reproductible (montage, appareils, grandeurs attendues et critères d'acceptation) et mettre en œuvre l'instrumentation de laboratoire.
-      </p>
-
+      <p class="crit-bilan"><strong>Ce que je maîtrise :</strong> structurer un protocole de test reproductible (montage, appareils, grandeurs attendues, critères d'acceptation) et manipuler l'instrumentation.</p>
       <div class="mob-list">
         <div class="mob-item">
           <div class="mob-header">
-            <a href="parcours.html" class="mob-proj-title">Travaux Pratiques d'Électronique &amp; d'Électrotechnique ↗</a>
+            <a href="parcours.html" class="mob-proj-title">Travaux pratiques d'électronique ↗</a>
             <span class="badge badge-green">Appliqué (S1)</span>
           </div>
           <ul class="mob-points">
-            <li>Mise en œuvre de protocoles expérimentaux à l'<strong>oscilloscope numérique</strong>, au <strong>GBF</strong> et au multimètre pour caractériser des filtres, dipôles et signaux périodiques.</li>
+            <li>Mesures à l'oscilloscope numérique, au GBF et au multimètre sur des filtres, dipôles et signaux périodiques.</li>
           </ul>
-          <div class="mob-tags">
-            <span class="tag">Oscilloscope &amp; GBF</span>
-            <span class="tag">Protocoles de mesure</span>
-          </div>
         </div>
-
         <div class="mob-item">
           <div class="mob-header">
-            <a href="sae-s1.html" class="mob-proj-title">SAÉ S1 — Thermomètre de bain (TDB-EQ43) ↗</a>
-            <span class="badge badge-amber">Essais réels commencés</span>
+            <a href="sae-s1.html#essais" class="mob-proj-title">SAÉ S1 — Thermomètre de bain ↗</a>
+            <span class="badge badge-amber">Essais commencés</span>
           </div>
           <ul class="mob-points">
-            <li>Préparation des fiches de test du <strong>Dossier de Vérification (DDV)</strong> sur les blocs <em>Acquisition</em> (LM35, ponts de seuil 36 °C/39 °C) et <em>Énergie</em> (régulation 5 V, autonomie 24 h) dans le cadre de la vérification croisée.</li>
-            <li>Premier essai réel sur banc de chauffe : relevé de l'état des LED à <strong>36,0 / 36,1 / 38,0 / 39,0 °C</strong> affichés, conforme à l'état attendu à chaque point. Reste à relever la tension de sortie du LM35, la tension régulée 5 V et l'autonomie.</li>
+            <li>Fiches de test du DDV préparées pour les blocs Acquisition (LM35, seuils) et Énergie (5 V, autonomie 24 h).</li>
+            <li>Premier essai sur banc de chauffe : état des LED conforme à 36,0 / 36,1 / 38,0 / 39,0 °C. Restent la tension du LM35, le 5 V régulé et l'autonomie.</li>
           </ul>
-          <div class="mob-tags">
-            <span class="tag">Dossier de Vérification (DDV)</span>
-            <span class="tag">Tests croisés</span>
-          </div>
         </div>
       </div>
     </article>
 
-    <!-- V.2 -->
     <article class="card crit-card reveal" id="v2">
       <div class="crit-top">
         <div class="crit-title-group">
@@ -307,34 +295,18 @@
         </div>
         <span class="badge badge-amber">En cours</span>
       </div>
-      <p class="crit-bilan">
-        <strong>Ce que je maîtrise :</strong> Calculer les écarts relatifs entre théorie, simulation et mesure, statuer face aux tolérances du cahier des charges et corriger la conception ou le câblage.
-      </p>
-
+      <p class="crit-bilan"><strong>Ce que je maîtrise :</strong> comparer théorie, simulation et mesure, statuer face aux tolérances et corriger la conception ou le câblage.</p>
       <div class="mob-list">
         <div class="mob-item">
           <div class="mob-header">
-            <a href="sae-s1.html" class="mob-proj-title">SAÉ S1 — Thermomètre de bain (TDB-EQ43) ↗</a>
-            <span class="badge badge-amber">Simu validée / Essais réels commencés</span>
+            <a href="sae-s1.html#essais" class="mob-proj-title">SAÉ S1 — Thermomètre de bain ↗</a>
+            <span class="badge badge-amber">Simu validée, essais commencés</span>
           </div>
           <ul class="mob-points">
-            <li>Confrontation systématique des résultats ISIS aux tolérances (seuils à <strong>−1,94 %</strong> et <strong>−1,79 %</strong> pour ±5 % ; courants LED à <strong>+3,41 % / −3,60 % / +1,00 %</strong> pour ±10 %).</li>
-            <li>Corrections documentaires et techniques issues de la revue croisée entre le DDC rév. 2 et rév. 3 ; débogage bloc par bloc prévu dès le tirage du PCB.</li>
-            <li>Écarts relevés sur le prototype : dimensions <strong>100,35 × 60,32 mm</strong> pour 100 × 60 mm (+0,35 % / +0,53 %) ; seuil bas réel entre <strong>36,0 et 36,1 °C</strong> pour 36,0 °C visés (simulation : environ 35,3 °C), dans la tolérance de ±5 %.</li>
+            <li>Simulation : seuils à −1,94 % et −1,79 % (tolérance ±5 %), courants LED à +3,41 % / −3,60 % / +1,00 % (tolérance ±10 %).</li>
+            <li>Prototype : dimensions +0,35 % / +0,53 % ; seuil bas réel entre 36,0 et 36,1 °C pour 36,0 °C visés, contre environ 35,3 °C en simulation.</li>
+            <li>Revue critique du DDC (rév. 2 vers rév. 3) : justifications ajoutées et corrections apportées.</li>
           </ul>
-          <div class="mob-tags">
-            <span class="tag">Calcul d'écarts relatifs</span>
-            <span class="tag">Revue critique DDC</span>
-            <span class="tag">Débogage PCB</span>
-          </div>
-        </div>
-
-        <div class="mob-item upcoming">
-          <div class="mob-header">
-            <span class="mob-proj-title">SAÉ S2 — Kart à hélice propulsé</span>
-            <span class="badge badge-gray">À venir (S2)</span>
-          </div>
-          <p style="font-size: 13.5px; color: #64748b; margin: 0;">Remobilisation prévue lors des essais dynamiques et de mise au point du kart.</p>
         </div>
       </div>
     </article>

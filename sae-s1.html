@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SAÉ S1 : Thermomètre de bain (TDB-EQ43) — SOUAN Victor</title>
+  <link rel="icon" href="logoGEII_retina.png" type="image/png">
+  <meta name="description" content="SAÉ S1 : thermomètre de bain TDB-EQ43. Conception, simulation ISIS, routage ARES, prototype et essais sur banc de chauffe.">
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
@@ -215,6 +217,12 @@
       line-height: 1.5;
     }
 
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 14px 0 6px; }
+    .gallery figure { margin: 0; }
+    .gallery .proof-img { height: 175px; margin-bottom: 8px; }
+    .gallery figcaption { font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+    .gallery figcaption strong { color: var(--navy); }
+    .sub-title { color: var(--navy); font-size: 18px; margin: 30px 0 4px; }
     .proofs-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -373,121 +381,79 @@
     <a href="projets.html" class="breadcrumb">← Retour à tous les projets</a>
 
     <div class="specs-grid reveal">
-      <div class="spec-box">
-        <span>Référence Projet</span>
-        <strong>TDB-EQ43 (Équipe 43)</strong>
-      </div>
-      <div class="spec-box">
-        <span>Alimentation &amp; Régulation</span>
-        <strong>LiPo 2S + LM78L05</strong>
-      </div>
-      <div class="spec-box">
-        <span>Seuils de comparaison</span>
-        <strong>36,0 °C &amp; 39,0 °C</strong>
-      </div>
-      <div class="spec-box">
-        <span>Dimensions PCB &amp; Budget</span>
-        <strong>100 × 60 mm • 7,01 € TTC</strong>
-      </div>
+      <div class="spec-box"><span>Référence Projet</span><strong>TDB-EQ43 (Équipe 43)</strong></div>
+      <div class="spec-box"><span>Alimentation &amp; Régulation</span><strong>LiPo 2S + LM78L05</strong></div>
+      <div class="spec-box"><span>Seuils de comparaison</span><strong>36,0 °C &amp; 39,0 °C</strong></div>
+      <div class="spec-box"><span>Dimensions PCB &amp; Budget</span><strong>100 × 60 mm • 7,01 € TTC</strong></div>
     </div>
 
     <div class="project-two-cols">
       <div class="card reveal">
         <span class="badge badge-amber">Semestre 1 • Équipe 43 (4 étudiants)</span>
-        <h2 style="color: var(--navy); font-size: 23px; margin: 12px 0 16px;">Architecture électronique du système</h2>
-        <p style="color: var(--text-muted); font-size: 14.5px; margin-bottom: 14px;">
-          Le système <strong>TDB-EQ43</strong> est un thermomètre de bain autonome conçu pour indiquer visuellement si la température de l'eau est trop froide, idéale (tiède) ou trop chaude, tout en garantissant une autonomie minimale de 24 heures et un coût composants inférieur à 20 €.
+        <h2 style="color: var(--navy); font-size: 23px; margin: 12px 0 12px;">Le projet en bref</h2>
+        <p style="color: var(--text-muted); font-size: 14.5px; margin-bottom: 12px;">
+          Un thermomètre de bain autonome qui indique par trois LED si l'eau est trop froide, tiède ou trop chaude, avec au moins 24 h d'autonomie et un coût composants inférieur à 20 €.
         </p>
-
-        <h3 style="color: var(--navy); font-size: 16.5px; margin-top: 16px;">Les 4 blocs fonctionnels (Schéma structurel) :</h3>
         <ul class="tech-list">
-          <li><strong>1. Énergie :</strong> Accumulateur LiPo 2S (7,4 V, 350 mAh, pour une capacité minimale estimée à 324,52 mAh avec 20 % de marge) raccordé sur bornier <code>J1</code>, interrupteur à glissière <code>SW1</code> (JS202011CQN) et régulateur linéaire 5 V <strong>LM78L05ACZ</strong> fournissant la tension stable <code>VCC</code> (les composants acceptant 2 à 6 V alors que la batterie varie de 6,0 V à 8,4 V).</li>
-          <li><strong>2. Acquisition :</strong> Capteur de température analogique linéaire <strong>LM35</strong> (<code>U3</code>, sensibilité 10 mV/°C) associé à un pont diviseur résistif (<code>R1</code> à <code>R5</code>) générant deux tensions de référence : <code>SEUIL_36°C</code> (0,36 V visés, 353 mV simulés, soit −1,94 %) et <code>SEUIL_39°C</code> (0,39 V visés, 383 mV simulés, soit −1,79 %), dans la tolérance de ±5 %.</li>
-          <li><strong>3. Traitement (Comparaison &amp; Logique) :</strong> Double amplificateur opérationnel <strong>MCP6002</strong> monté en comparateur (<code>AOP:A</code> détecte <code>EAU CHAUDE &gt; 39 °C</code> ; <code>AOP:B</code> détecte <code>EAU FROIDE &lt; 36 °C</code>), suivi d'une porte logique <strong>NOR 74HC02</strong> (<code>PORTE:A</code>) qui active le signal <code>EAU TIEDE</code> entre 36 °C et 39 °C.</li>
-          <li><strong>4. Action (Signalisation visuelle) :</strong> Pilotage de trois LEDs haute visibilité en logique positive avec leurs résistances de limitation normalisées : LED bleue (4,7 kΩ) pour l'eau froide, LED verte (910 Ω) pour l'eau tiède, et LED rouge (680 Ω) pour l'eau chaude.</li>
+          <li><strong>Énergie :</strong> batterie LiPo 2S (7,4 V), interrupteur <code>SW1</code> et régulateur 5 V <code>LM78L05</code>.</li>
+          <li><strong>Acquisition :</strong> capteur <code>LM35</code> (10 mV/°C) et pont diviseur <code>R1–R5</code> qui fixe les seuils à 0,36 V et 0,39 V (353 mV et 383 mV simulés, soit −1,94 % et −1,79 %).</li>
+          <li><strong>Traitement :</strong> double AOP <code>MCP6002</code> en comparateurs, puis porte NOR <code>74HC02</code> pour la zone tiède (36 à 39 °C).</li>
+          <li><strong>Action :</strong> trois LED en logique positive (bleue 4,7 kΩ, verte 910 Ω, rouge 680 Ω).</li>
         </ul>
-
-        <div style="margin-top: 20px;">
-          <a href="Schemafinal.pdf" target="_blank" rel="noopener noreferrer" class="btn-navy">
-            📐 Ouvrir le schéma structurel complet (Schemafinal.pdf) ↗
-          </a>
+        <div style="margin-top: 16px;">
+          <a href="Schemafinal.pdf" target="_blank" rel="noopener noreferrer" class="btn-navy">📐 Ouvrir le schéma structurel (PDF) ↗</a>
         </div>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 20px;">
         <div class="card reveal">
           <h4 style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); margin-bottom: 14px;">Compétences travaillées</h4>
-          <a href="comp-concevoir.html" class="comp-link">
-            <span><strong>CONCEVOIR</strong><br>Critères C.1 à C.4 (ISIS / ARES)</span>
-            <span>↗</span>
-          </a>
-          <a href="comp-verifier.html" class="comp-link">
-            <span><strong>VÉRIFIER</strong><br>Critères V.1 à V.2 (Simulations &amp; DDV)</span>
-            <span>↗</span>
-          </a>
-          <a href="comp-manager.html" class="comp-link">
-            <span><strong>MANAGER</strong><br>Critères G.1 à G.3 (Équipe, Budget, Anglais)</span>
-            <span>↗</span>
-          </a>
+          <a href="comp-concevoir.html" class="comp-link"><span><strong>CONCEVOIR</strong><br>C.1 à C.4 (ISIS / ARES)</span><span>↗</span></a>
+          <a href="comp-verifier.html" class="comp-link"><span><strong>VÉRIFIER</strong><br>V.1 à V.2 (simulations &amp; essais)</span><span>↗</span></a>
+          <a href="comp-manager.html" class="comp-link"><span><strong>MANAGER</strong><br>G.1 à G.3 (équipe, budget, anglais)</span><span>↗</span></a>
         </div>
-
         <div class="card reveal" style="background: var(--bg-ice);">
-          <h4 style="color: var(--navy); font-size: 16px; margin-bottom: 8px;">Livrables d'ingénierie</h4>
+          <h4 style="color: var(--navy); font-size: 16px; margin-bottom: 8px;">Livrables</h4>
           <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.7;">
-            • <strong>DDC :</strong> Dossier de Conception (rév. 3 du 24/11/2026)<br>
-            • <strong>DDF :</strong> Dossier de Fabrication (rév. 2) : schéma, nomenclature, typons, perçage, implantation<br>
-            • <strong>CAO :</strong> Schéma ISIS &amp; Routage PCB ARES<br>
-            • <strong>DDV :</strong> Dossier de Vérification (essais séances 16 à 20)
+            • <strong>DDC</strong> rév. 3 (24/11/2026)<br>
+            • <strong>DDF</strong> rév. 2 : schéma, nomenclature, typons, perçage, implantation<br>
+            • <strong>DDV</strong> : en cours (essais séances 16 à 20)
           </p>
         </div>
       </div>
     </div>
 
-    <!-- MA CONTRIBUTION PERSONNELLE -->
     <div class="card contribution-card reveal">
       <span class="badge badge-blue">Victor Souan • Équipe 43</span>
-      <h2>Ma contribution personnelle dans l'équipe</h2>
+      <h2>Ma contribution</h2>
       <p>
-        Le planning prévisionnel répartit la conception entre les 4 membres de l'équipe : avec <strong>Dylan</strong>, j'ai pris en charge les blocs
-        <strong>Traitement</strong> et <strong>Action</strong>, tandis qu'<strong>Enzo</strong> et <strong>Louis</strong> ont conçu les blocs
-        <strong>Acquisition</strong> et <strong>Énergie</strong>. Pour la phase d'essais (DDV), la vérification est croisée : je suis responsable des tests sur les blocs Acquisition et Énergie.
+        Avec <strong>Dylan</strong>, j'ai conçu les blocs <strong>Traitement</strong> et <strong>Action</strong> ; <strong>Enzo</strong> et <strong>Louis</strong> ont conçu <strong>Acquisition</strong> et <strong>Énergie</strong>. En vérification croisée, c'est moi qui teste Acquisition et Énergie.
       </p>
-
       <div class="contribution-grid">
         <div class="contribution-item">
           <span class="badge badge-green">Réalisé</span>
-          <h4>Bloc Traitement (avec Dylan)</h4>
-          <p>Rédaction des parties préliminaire et détaillée de la fonction <em>Comparaisons</em> dans le DDC : choix du double AOP MCP6002 en comparateurs, logique combinatoire par porte NOR 74HC02 (avec table de vérité) et validation par simulations ISIS à 20 °C, 38 °C et 50 °C.</p>
+          <h4>Traitement et Action (avec Dylan)</h4>
+          <p>Rédaction des parties <em>Comparaisons</em>, <em>Allumages</em> et <em>Intensités</em> du DDC : choix du MCP6002 et du 74HC02 (table de vérité), logique positive des LED, résistances E24, validation sous ISIS à 20, 38 et 50 °C.</p>
         </div>
-
         <div class="contribution-item">
           <span class="badge badge-green">Réalisé</span>
-          <h4>Bloc Action (avec Dylan)</h4>
-          <p>Rédaction des parties <em>Allumages</em> et <em>Intensités</em> du DDC : choix de la logique positive des LEDs, relevé des intensités lumineuses sur datasheets pour garantir 50 mcd, calcul et normalisation (série E24) des résistances et vérification sous ISIS.</p>
+          <h4>Relecture croisée</h4>
+          <p>Relecture des parties d'Enzo et Louis (Acquisition, Énergie, dimensions, coût) et du Dossier de Fabrication complet.</p>
         </div>
-
         <div class="contribution-item">
-          <span class="badge badge-green">Réalisé</span>
-          <h4>Relecture croisée des dossiers (DDC &amp; DDF)</h4>
-          <p>Relecture systématique des parties rédigées par Enzo et Louis (architecture, acquisition, énergie, dimensions, coût) ainsi que de l'ensemble du Dossier de Fabrication (nomenclature, typons, plan de perçage et implantation).</p>
-        </div>
-
-        <div class="contribution-item">
-          <span class="badge badge-gray">À venir (Séances 16–20)</span>
-          <h4>Vérification des blocs Acquisition et Énergie</h4>
-          <p>Rédaction et exécution des protocoles d'essais sur le prototype réel : mesure de la sortie du capteur LM35, des seuils 36 °C / 39 °C, de la tension régulée 5 V (LM78L05) et de l'autonomie sur batterie LiPo 2S.</p>
+          <span class="badge badge-amber">En cours</span>
+          <h4>Vérification d'Acquisition et Énergie</h4>
+          <p>Premiers essais réels faits sur banc de chauffe. Restent à relever la tension de sortie du LM35, le 5 V régulé et l'autonomie sur batterie.</p>
         </div>
       </div>
 
-      <h3 style="color: var(--navy); font-size: 17px; margin: 26px 0 8px;">Dimensionnement des résistances de LED (Exigence : 50 mcd à ±10 %)</h3>
-      <p>Sous <code>VCC = 5 V</code> (tension de sortie haute de l'AOP à <code>4,975 V</code>), la résistance est calculée par <code>R = (VOH − Vf) / If</code> puis normalisée en série E24 :</p>
+      <h3 style="color: var(--navy); font-size: 17px; margin: 24px 0 6px;">Dimensionnement des LED (50 mcd ±10 %)</h3>
+      <p>Avec <code>VOH = 4,975 V</code>, <code>R = (VOH − Vf) / If</code>, puis normalisation en série E24.</p>
       <div class="table-wrap">
         <table class="calc-table">
-          <thead>
-            <tr><th>LED</th><th>Courant visé</th><th>R calculée</th><th>R retenue (E24)</th><th>Courant simulé</th><th>Écart relatif</th></tr>
-          </thead>
+          <thead><tr><th>LED</th><th>Courant visé</th><th>R calculée</th><th>R retenue (E24)</th><th>Courant simulé</th><th>Écart</th></tr></thead>
           <tbody>
-            <tr><td>Verte (HLMP-Y801-JPP00)</td><td>3,23 mA</td><td>942,7 Ω</td><td>910 Ω</td><td>3,34 mA</td><td>+3,41 %</td></tr>
+            <tr><td>Verte (HLMP-Y801)</td><td>3,23 mA</td><td>942,7 Ω</td><td>910 Ω</td><td>3,34 mA</td><td>+3,41 %</td></tr>
             <tr><td>Rouge (TLDR4900)</td><td>5,00 mA</td><td>655,0 Ω</td><td>680 Ω</td><td>4,82 mA</td><td>−3,60 %</td></tr>
             <tr><td>Bleue (MP000436)</td><td>0,50 mA</td><td>4 820 Ω</td><td>4 700 Ω</td><td>505 µA</td><td>+1,00 %</td></tr>
           </tbody>
@@ -495,185 +461,86 @@
       </div>
     </div>
 
-    <!-- TRIPTYQUE SAVOIR-FAIRE / SAVOIR-ETRE / SAVOIRS & RESSOURCES -->
-    <h2 class="section-title reveal">Bilan des acquis de la SAÉ</h2>
+    <h2 class="section-title reveal">Preuves techniques</h2>
+
+    <div class="card reveal">
+      <h3 class="sub-title" style="margin-top: 0;">1. Simulations ISIS</h3>
+      <div class="gallery">
+      <figure><img src="simu-froide.png" alt="Simulation ISIS eau froide à 20 °C" class="proof-img light-bg"><figcaption><strong>20 °C (0,20 V) :</strong> sous le seuil de 0,36 V, la sortie <code>EAU FROIDE</code> passe à 5 V (LED bleue).</figcaption></figure>
+      <figure><img src="simu-tiede.png" alt="Simulation ISIS eau tiède à 38 °C" class="proof-img light-bg"><figcaption><strong>38 °C (0,38 V) :</strong> les deux comparateurs sont à 0 V, la porte NOR active <code>EAU TIEDE</code> (LED verte).</figcaption></figure>
+      <figure><img src="simu-chaude.png" alt="Simulation ISIS eau chaude à 50 °C" class="proof-img light-bg"><figcaption><strong>50 °C (0,50 V) :</strong> au-dessus de 0,39 V, <code>EAU CHAUDE</code> passe à 5 V (LED rouge).</figcaption></figure>
+      </div>
+
+      <h3 class="sub-title">2. Routage et carte fabriquée</h3>
+      <div class="gallery">
+      <figure><img src="pcb-ares.png" alt="Placement des composants du PCB sous ARES" class="proof-img"><figcaption><strong>Routage ARES :</strong> alimentation, capteur et seuils, traitement, puis LED en bord de carte.</figcaption></figure>
+      <figure><img src="prototype-soude.jpg" alt="Carte TDB_EQ43 soudée et alimentée, LED bleue allumée" class="proof-img"><figcaption><strong>Carte soudée et alimentée :</strong> seule la LED bleue (eau froide) est allumée.</figcaption></figure>
+      <figure><img src="mesure-longueur.jpg" alt="Longueur du PCB mesurée au pied à coulisse : 100,35 mm" class="proof-img"><figcaption><strong>Longueur 100,35 mm</strong> pour 100 mm prévus (+0,35 %).</figcaption></figure>
+      <figure><img src="mesure-largeur.jpg" alt="Largeur du PCB mesurée au pied à coulisse : 60,32 mm" class="proof-img"><figcaption><strong>Largeur 60,32 mm</strong> pour 60 mm prévus (+0,53 %).</figcaption></figure>
+      </div>
+
+      <h3 class="sub-title" id="essais">3. Essais sur banc de chauffe</h3>
+      <p style="font-size: 14px; color: var(--text-muted);">La carte est placée dans le banc, dont l'écran OLED affiche la température de référence.</p>
+      <div class="gallery">
+      <figure><img src="essai-froide-36-0.jpg" alt="Banc de chauffe : 36,0 °C affichés, LED bleue allumée" class="proof-img"><figcaption><strong>36,0 °C :</strong> LED bleue (eau froide), à la limite du seuil.</figcaption></figure>
+      <figure><img src="essai-tiede-36-1.jpg" alt="Banc de chauffe : 36,1 °C affichés, LED verte allumée" class="proof-img"><figcaption><strong>36,1 °C :</strong> la LED verte remplace la bleue.</figcaption></figure>
+      <figure><img src="essai-tiede-38-0.jpg" alt="Banc de chauffe : 38,0 °C affichés, LED verte allumée" class="proof-img"><figcaption><strong>38,0 °C :</strong> LED verte seule, zone tiède.</figcaption></figure>
+      <figure><img src="essai-chaude-39-0.jpg" alt="Banc de chauffe : 39,0 °C affichés, LED rouge allumée" class="proof-img"><figcaption><strong>39,0 °C :</strong> LED rouge (eau chaude).</figcaption></figure>
+      </div>
+      <p style="font-size: 14px; color: var(--text-muted); margin-top: 14px; line-height: 1.55;">
+        <strong>Résultat :</strong> les quatre états observés sont conformes. Le seuil bas réel bascule entre 36,0 et 36,1 °C (36,0 °C visés ; environ 35,3 °C en simulation), dans la tolérance de ±5 %. Le seuil haut est encadré entre 38,0 et 39,0 °C.
+      </p>
+      <p style="font-size: 14px; color: var(--text-muted); margin-top: 8px; line-height: 1.55;">
+        <strong>Limites :</strong> la température vient de l'écran du banc et non de la tension du LM35, et le sens de variation n'a pas été relevé. Ces mesures seront complétées dans le DDV.
+      </p>
+    </div>
+
+    <h2 class="section-title reveal">Bilan des acquis</h2>
     <div class="triptyque-grid">
       <div class="card triptyque-card sf reveal">
         <span class="badge badge-blue">Pratique &amp; Technique</span>
         <h3>Savoir-faire</h3>
         <ul>
-          <li>Traduire un cahier des charges de 10 exigences en 4 blocs fonctionnels (Énergie, Acquisition, Traitement, Action).</li>
-          <li>Dimensionner des comparateurs à AOP (MCP6002), une logique combinatoire (74HC02) et des résistances normalisées E24.</li>
-          <li>Simuler le fonctionnement électrique sous Proteus ISIS et réaliser le placement/routage d'un PCB sous ARES.</li>
-          <li>Rédiger des dossiers d'ingénierie argumentés (DDC, DDF) et relire les livrables de l'équipe.</li>
+          <li>Passer de 10 exigences à une architecture en 4 blocs.</li>
+          <li>Dimensionner comparateurs, logique NOR et résistances E24.</li>
+          <li>Simuler sous ISIS, router sous ARES, tester un prototype réel.</li>
+          <li>Rédiger et relire des dossiers d'ingénierie (DDC, DDF).</li>
         </ul>
       </div>
-
       <div class="card triptyque-card se reveal">
         <span class="badge badge-green">Comportemental &amp; Projet</span>
         <h3>Savoir-être</h3>
         <ul>
-          <li><strong>Travail en équipe :</strong> Répartition équilibrée des blocs entre les 4 membres de l'Équipe 43 et entraide lors des relectures croisées.</li>
-          <li><strong>Organisation &amp; Gestion (Manager) :</strong> Respect d'un planning serré de 40 h (1 h de marge) et maîtrise du budget composants (7,01 € TTC pour 20 € max).</li>
-          <li><strong>Rigueur :</strong> Contrôle des empreintes PCB, des tolérances et de la conformité aux exigences avant fabrication.</li>
-          <li><strong>Communication &amp; Anglais :</strong> Exploitation des datasheets constructeurs en anglais, structuration des comptes rendus et préparation d'un support oral en anglais.</li>
+          <li><strong>Équipe :</strong> blocs répartis à 4 et relectures croisées.</li>
+          <li><strong>Organisation :</strong> 40 h tenues, budget de 7,01 € pour 20 € max.</li>
+          <li><strong>Rigueur :</strong> tolérances et empreintes contrôlées avant fabrication.</li>
+          <li><strong>Anglais :</strong> lecture des datasheets constructeur.</li>
         </ul>
       </div>
-
       <div class="card triptyque-card res reveal">
         <span class="badge badge-amber">Connaissances &amp; Matières</span>
-        <h3>Savoirs &amp; Ressources mobilisées</h3>
+        <h3>Savoirs &amp; ressources</h3>
         <ul>
-          <li><strong>Électronique analogique :</strong> Loi d'Ohm, pont diviseur de tension, capteurs linéaires (LM35), comparateurs à AOP et régulation linéaire.</li>
-          <li><strong>Électronique numérique :</strong> Algèbre de Boole, tables de vérité et portes logiques (fonction NON-OU / 74HC02).</li>
-          <li><strong>Outils logiciels &amp; CAO :</strong> Prise en main de la suite Proteus (ISIS pour la simulation, ARES pour le routage).</li>
-          <li><strong>Culture &amp; Communication / Anglais :</strong> Méthodologie de rédaction technique et soutenance de projet.</li>
+          <li><strong>Analogique :</strong> loi d'Ohm, pont diviseur, LM35, comparateurs à AOP, régulation linéaire.</li>
+          <li><strong>Numérique :</strong> algèbre de Boole, tables de vérité, porte NOR.</li>
+          <li><strong>CAO :</strong> Proteus ISIS (simulation) et ARES (routage).</li>
         </ul>
       </div>
     </div>
 
-    <!-- BILAN REFLEXIF / AUTO-EVALUATION -->
     <div class="card reflection-card reveal">
-      <span class="badge badge-navy">Démarche réflexive • Auto-évaluation</span>
-      <h3>Ce que ce projet m'a appris sur ma méthode de travail</h3>
+      <span class="badge badge-navy">Démarche réflexive</span>
+      <h3>Ce que ce projet m'a appris</h3>
       <div class="reflection-grid">
         <div class="reflection-box">
-          <h4>1. L'intérêt de la revue critique (DDC rév. 2 → rév. 3)</h4>
-          <p>
-            Une première version fonctionnelle ne suffit pas en ingénierie : la relecture du DDC rév. 2 a montré qu'il manquait des justifications explicites. Pour la rév. 3, j'ai ajouté la table de vérité de la porte NOR 74HC02, l'argumentation économique de la logique positive des LEDs et les valeurs minimales issues des datasheets.
-          </p>
+          <h4>1. La revue critique</h4>
+          <p>La relecture du DDC rév. 2 a montré qu'il manquait des justifications. Pour la rév. 3, j'ai ajouté la table de vérité du 74HC02, l'argument économique de la logique positive et les valeurs minimales des datasheets.</p>
         </div>
         <div class="reflection-box">
-          <h4>2. Anticiper la fabrication dès la conception</h4>
-          <p>
-            Le passage des valeurs théoriques calculées aux composants réels (série E24, encombrement 100 × 60 mm, budget global à 7,01 € TTC) m'a appris à vérifier systématiquement par simulation l'impact de chaque compromis matériel avant de lancer la fabrication.
-          </p>
+          <h4>2. Penser fabrication dès la conception</h4>
+          <p>Passer du calcul aux composants réels (série E24, carte de 100 × 60 mm, budget) m'a appris à vérifier chaque compromis en simulation avant de fabriquer, puis à le confirmer sur la carte réelle.</p>
         </div>
       </div>
-    </div>
-
-    <!-- PREUVES VISUELLES -->
-    <h2 class="section-title reveal">Preuves techniques : Simulations &amp; Routage</h2>
-    <div class="proofs-grid">
-      <div class="card proof-item reveal">
-        <div>
-          <img src="simu-froide.png" alt="Simulation ISIS Eau Froide 20°C" class="proof-img light-bg">
-          <span class="badge badge-blue" style="margin-bottom: 8px;">Simulation ISIS • Cas 1</span>
-          <h4>Test seuil bas : Eau froide (T = 20 °C / V3 = 0,20 V)</h4>
-          <p>Lorsque la tension image de la température (0,20 V) est inférieure au seuil 36 °C (0,36 V), la sortie <code>EAU FROIDE</code> bascule à <strong>+5,00 V</strong> (LED bleue allumée).</p>
-        </div>
-      </div>
-
-      <div class="card proof-item reveal">
-        <div>
-          <img src="simu-tiede.png" alt="Simulation ISIS Eau Tiède 38°C" class="proof-img light-bg">
-          <span class="badge badge-green" style="margin-bottom: 8px;">Simulation ISIS • Cas 2</span>
-          <h4>Test plage nominale : Eau tiède (T = 38 °C / V3 = 0,38 V)</h4>
-          <p>Entre 36 °C et 39 °C, les deux comparateurs sont à 0 V : la porte NOR <code>74HC02</code> active la sortie <code>EAU TIEDE</code> à <strong>+5,00 V</strong> (LED verte allumée).</p>
-        </div>
-      </div>
-
-      <div class="card proof-item reveal">
-        <div>
-          <img src="simu-chaude.png" alt="Simulation ISIS Eau Chaude 50°C" class="proof-img light-bg">
-          <span class="badge badge-amber" style="margin-bottom: 8px;">Simulation ISIS • Cas 3</span>
-          <h4>Test seuil haut : Eau chaude (T = 50 °C / V3 = 0,50 V)</h4>
-          <p>Au-dessus du seuil de sécurité de 39 °C (0,39 V), le comparateur <code>AOP:A</code> bascule et active la sortie <code>EAU CHAUDE</code> à <strong>+5,00 V</strong> (alerte LED rouge).</p>
-        </div>
-      </div>
-
-      <div class="card proof-item reveal">
-        <div>
-          <img src="pcb-ares.png" alt="Placement composants PCB sous ARES" class="proof-img">
-          <span class="badge badge-navy" style="margin-bottom: 8px;">CAO PCB • Proteus ARES</span>
-          <h4>Placement des composants sur circuit imprimé (TDB-EQ43)</h4>
-          <p>Organisation logique de gauche à droite suivant le flux du signal : alimentation (<code>J1</code>, <code>SW1</code>, <code>U8</code>), capteur et pont de seuils (<code>U3</code>, <code>R1–R5</code>), traitement (<code>MCP6002</code>, <code>74HC02</code>) et LEDs en bord de carte.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- PROTOTYPE REEL ET ESSAIS -->
-    <h2 class="section-title reveal" id="essais">Prototype réel &amp; essais</h2>
-    <div class="proofs-grid">
-      <div class="card proof-item reveal">
-        <div>
-          <img src="prototype-soude.jpg" alt="Carte TDB_EQ43 soudée et alimentée, LED bleue allumée" class="proof-img">
-          <span class="badge badge-navy" style="margin-bottom: 8px;">Prototype réel</span>
-          <h4>Carte TDB-EQ43 fabriquée, soudée et alimentée</h4>
-          <p>Circuit imprimé gravé avec le marquage <code>TDB_EQ43</code>, supports DIP-8 (<code>MCP6002</code>) et DIP-14 (<code>74HC02</code>), capteur <code>LM35</code> et interrupteur <code>SW1</code>. Carte sous tension : seule la LED bleue (eau froide) est allumée.</p>
-        </div>
-      </div>
-      <div class="card proof-item reveal">
-        <div>
-          <img src="mesure-longueur.jpg" alt="Mesure de la longueur du PCB au pied à coulisse : 100,35 mm" class="proof-img">
-          <span class="badge badge-blue" style="margin-bottom: 8px;">Contrôle dimensionnel</span>
-          <h4>Longueur mesurée : 100,35 mm (visé : 100 mm)</h4>
-          <p>Relevé au pied à coulisse numérique : écart relatif de <strong>+0,35 %</strong> par rapport aux 100 mm du dossier de fabrication.</p>
-        </div>
-      </div>
-      <div class="card proof-item reveal">
-        <div>
-          <img src="mesure-largeur.jpg" alt="Mesure de la largeur du PCB au pied à coulisse : 60,32 mm" class="proof-img">
-          <span class="badge badge-blue" style="margin-bottom: 8px;">Contrôle dimensionnel</span>
-          <h4>Largeur mesurée : 60,32 mm (visé : 60 mm)</h4>
-          <p>Relevé au pied à coulisse numérique : écart relatif de <strong>+0,53 %</strong> par rapport aux 60 mm du dossier de fabrication.</p>
-        </div>
-      </div>
-      <div class="card proof-item reveal">
-        <div>
-          <img src="essai-froide-36-0.jpg" alt="Essai sur banc de chauffe : 36,0 °C affichés, LED bleue allumée" class="proof-img">
-          <span class="badge badge-blue" style="margin-bottom: 8px;">Essai réel • Cas 1</span>
-          <h4>Eau froide : 36,0 °C affichés, LED bleue</h4>
-          <p>La carte est placée dans le banc de chauffe, qui affiche la température de référence sur son écran OLED. À <strong>36,0 °C</strong>, la sortie <code>EAU FROIDE</code> est encore active (LED bleue).</p>
-        </div>
-      </div>
-      <div class="card proof-item reveal">
-        <div>
-          <img src="essai-tiede-36-1.jpg" alt="Essai sur banc de chauffe : 36,1 °C affichés, LED verte allumée" class="proof-img">
-          <span class="badge badge-green" style="margin-bottom: 8px;">Essai réel • Cas 2</span>
-          <h4>Bascule vers eau tiède : 36,1 °C affichés, LED verte</h4>
-          <p>À <strong>36,1 °C</strong>, la LED verte (<code>EAU TIEDE</code>) remplace la bleue : le seuil bas réel se situe entre 36,0 et 36,1 °C affichés, pour 36,0 °C visés.</p>
-        </div>
-      </div>
-      <div class="card proof-item reveal">
-        <div>
-          <img src="essai-tiede-38-0.jpg" alt="Essai sur banc de chauffe : 38,0 °C affichés, LED verte allumée" class="proof-img">
-          <span class="badge badge-green" style="margin-bottom: 8px;">Essai réel • Cas 3</span>
-          <h4>Plage nominale : 38,0 °C affichés, LED verte</h4>
-          <p>À <strong>38,0 °C</strong>, seule la LED verte est allumée, ce qui confirme la zone tiède (36 à 39 °C).</p>
-        </div>
-      </div>
-      <div class="card proof-item reveal">
-        <div>
-          <img src="essai-chaude-39-0.jpg" alt="Essai sur banc de chauffe : 39,0 °C affichés, LED rouge allumée" class="proof-img">
-          <span class="badge badge-amber" style="margin-bottom: 8px;">Essai réel • Cas 4</span>
-          <h4>Eau chaude : 39,0 °C affichés, LED rouge</h4>
-          <p>À <strong>39,0 °C</strong>, la LED rouge (<code>EAU CHAUDE</code>) est allumée : le seuil haut réel se situe entre 38,0 et 39,0 °C affichés, pour 39,0 °C visés.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="card reveal" style="margin-top: 24px;">
-      <span class="badge badge-navy">Synthèse des essais sur banc de chauffe</span>
-      <div class="table-wrap">
-        <table class="calc-table">
-          <thead>
-            <tr><th>Température affichée</th><th>LED allumée</th><th>État attendu</th><th>Conforme</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>36,0 °C</td><td>Bleue</td><td>Eau froide (&lt; 36 °C)</td><td>Oui (à la limite)</td></tr>
-            <tr><td>36,1 °C</td><td>Verte</td><td>Eau tiède</td><td>Oui</td></tr>
-            <tr><td>38,0 °C</td><td>Verte</td><td>Eau tiède</td><td>Oui</td></tr>
-            <tr><td>39,0 °C</td><td>Rouge</td><td>Eau chaude (&gt; 39 °C)</td><td>Oui</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p style="font-size: 14px; color: var(--text-muted); margin-top: 14px; line-height: 1.55;">
-        <strong>Comparaison avec la simulation :</strong> en ISIS, les seuils étaient à 353 mV et 383 mV (soit environ 35,3 °C et 38,3 °C, écarts de −1,94 % et −1,79 %). Sur la carte réelle, le seuil bas bascule vers 36,0 à 36,1 °C affichés, dans la tolérance de ±5 % du cahier des charges.
-      </p>
-      <p style="font-size: 14px; color: var(--text-muted); margin-top: 10px; line-height: 1.55;">
-        <strong>Limites de ces essais (à compléter dans le DDV) :</strong> la température de référence est celle affichée par le banc, et non une mesure de la tension de sortie du LM35 ; le sens de variation de la température n'a pas été relevé ; le seuil haut est encadré entre 38,0 et 39,0 °C, sans point intermédiaire.
-      </p>
     </div>
   </div>
 
@@ -681,74 +548,42 @@
     <div style="max-width: 1140px; margin: 0 auto;">
       <span class="badge badge-blue">Déroulement sur 40 heures</span>
       <h2 style="color: var(--navy); font-size: 25px; margin-top: 8px;">Les 4 étapes de réalisation</h2>
-
       <div class="timeline-grid">
         <div class="phase-card phase-done reveal">
           <div>
             <span class="badge badge-green">Terminé</span>
             <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">Séances 1 à 6</p>
             <h3>1. Conception préliminaire</h3>
-            <ul>
-              <li>Analyse des 10 exigences et architecture en 4 blocs.</li>
-              <li>Choix des composants (LM35, MCP6002, 74HC02) et schémas de principe.</li>
-              <li>Premières simulations sous Proteus ISIS.</li>
-            </ul>
+            <p style="font-size: 13.5px; color: var(--text-muted);">Analyse des exigences, architecture en 4 blocs, choix des composants, premières simulations.</p>
           </div>
-          <div class="phase-footer">
-            <strong>Livrables :</strong> DDC préliminaire, simulations ISIS<br>
-            <div style="margin-top: 8px;"><span class="badge badge-blue">CONCEVOIR C.1 – C.3</span></div>
-          </div>
+          <div class="phase-footer"><span class="badge badge-blue">CONCEVOIR C.1 – C.3</span></div>
         </div>
-
         <div class="phase-card phase-done reveal">
           <div>
             <span class="badge badge-green">Terminé</span>
             <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">Séances 7 à 12</p>
             <h3>2. Conception détaillée</h3>
-            <ul>
-              <li>Dimensionnement complet et simulations finales sous ISIS.</li>
-              <li>Placement et routage du PCB sous ARES (100 × 60 mm).</li>
-              <li>DDC (rév. 3) et DDF (rév. 2) livrés le 24/11/2026.</li>
-            </ul>
+            <p style="font-size: 13.5px; color: var(--text-muted);">Dimensionnement, simulations finales, routage ARES, DDC rév. 3 et DDF rév. 2.</p>
           </div>
-          <div class="phase-footer">
-            <strong>Livrables :</strong> DDC, DDF (typons, perçage, implantation)<br>
-            <div style="margin-top: 8px;"><span class="badge badge-blue">CONCEVOIR C.4</span></div>
-          </div>
+          <div class="phase-footer"><span class="badge badge-blue">CONCEVOIR C.4</span></div>
         </div>
-
-        <div class="phase-card phase-active reveal">
+        <div class="phase-card phase-done reveal">
           <div>
-            <span class="badge badge-amber">Prochaine étape</span>
+            <span class="badge badge-green">Terminé</span>
             <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">Séances 12 à 15</p>
             <h3>3. Fabrication</h3>
-            <ul>
-              <li>Insolation, révélation, gravure et perçage du PCB à partir des typons.</li>
-              <li>Brasage des composants et contrôle visuel des soudures.</li>
-              <li>Assemblage du boîtier et câblage batterie.</li>
-            </ul>
+            <p style="font-size: 13.5px; color: var(--text-muted);">Gravure, perçage et brasage de la carte, puis mise sous tension.</p>
           </div>
-          <div class="phase-footer">
-            <strong>Livrables :</strong> Prototype assemblé<br>
-            <div style="margin-top: 8px;"><span class="badge badge-blue">CONCEVOIR C.3 • Prototypage</span></div>
-          </div>
+          <div class="phase-footer"><span class="badge badge-blue">CONCEVOIR C.3</span></div>
         </div>
-
-        <div class="phase-card reveal">
+        <div class="phase-card phase-active reveal">
           <div>
-            <span class="badge badge-gray">À venir</span>
+            <span class="badge badge-amber">En cours</span>
             <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">Séances 16 à 20</p>
             <h3>4. Vérification</h3>
-            <ul>
-              <li>Tests fonctionnels et mesure des seuils (36,0 °C et 39,0 °C).</li>
-              <li>Vérification de la régulation 5 V et de l'autonomie LiPo 2S.</li>
-              <li>Rédaction du Dossier de Vérification (DDV).</li>
-            </ul>
+            <p style="font-size: 13.5px; color: var(--text-muted);">Premiers essais faits. Restent les seuils au LM35, le 5 V régulé, l'autonomie et le DDV.</p>
           </div>
-          <div class="phase-footer">
-            <strong>Livrables :</strong> DDV, soutenance orale<br>
-            <div style="margin-top: 8px;"><span class="badge badge-amber">VÉRIFIER V.1 – V.2</span></div>
-          </div>
+          <div class="phase-footer"><span class="badge badge-amber">VÉRIFIER V.1 – V.2</span></div>
         </div>
       </div>
     </div>
