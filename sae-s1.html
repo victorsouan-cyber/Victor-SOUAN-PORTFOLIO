@@ -591,6 +591,90 @@
         </div>
       </div>
     </div>
+
+    <!-- PROTOTYPE REEL ET ESSAIS -->
+    <h2 class="section-title reveal" id="essais">Prototype réel &amp; essais</h2>
+    <div class="proofs-grid">
+      <div class="card proof-item reveal">
+        <div>
+          <img src="prototype-soude.jpg" alt="Carte TDB_EQ43 soudée et alimentée, LED bleue allumée" class="proof-img">
+          <span class="badge badge-navy" style="margin-bottom: 8px;">Prototype réel</span>
+          <h4>Carte TDB-EQ43 fabriquée, soudée et alimentée</h4>
+          <p>Circuit imprimé gravé avec le marquage <code>TDB_EQ43</code>, supports DIP-8 (<code>MCP6002</code>) et DIP-14 (<code>74HC02</code>), capteur <code>LM35</code> et interrupteur <code>SW1</code>. Carte sous tension : seule la LED bleue (eau froide) est allumée.</p>
+        </div>
+      </div>
+      <div class="card proof-item reveal">
+        <div>
+          <img src="mesure-longueur.jpg" alt="Mesure de la longueur du PCB au pied à coulisse : 100,35 mm" class="proof-img">
+          <span class="badge badge-blue" style="margin-bottom: 8px;">Contrôle dimensionnel</span>
+          <h4>Longueur mesurée : 100,35 mm (visé : 100 mm)</h4>
+          <p>Relevé au pied à coulisse numérique : écart relatif de <strong>+0,35 %</strong> par rapport aux 100 mm du dossier de fabrication.</p>
+        </div>
+      </div>
+      <div class="card proof-item reveal">
+        <div>
+          <img src="mesure-largeur.jpg" alt="Mesure de la largeur du PCB au pied à coulisse : 60,32 mm" class="proof-img">
+          <span class="badge badge-blue" style="margin-bottom: 8px;">Contrôle dimensionnel</span>
+          <h4>Largeur mesurée : 60,32 mm (visé : 60 mm)</h4>
+          <p>Relevé au pied à coulisse numérique : écart relatif de <strong>+0,53 %</strong> par rapport aux 60 mm du dossier de fabrication.</p>
+        </div>
+      </div>
+      <div class="card proof-item reveal">
+        <div>
+          <img src="essai-froide-36-0.jpg" alt="Essai sur banc de chauffe : 36,0 °C affichés, LED bleue allumée" class="proof-img">
+          <span class="badge badge-blue" style="margin-bottom: 8px;">Essai réel • Cas 1</span>
+          <h4>Eau froide : 36,0 °C affichés, LED bleue</h4>
+          <p>La carte est placée dans le banc de chauffe, qui affiche la température de référence sur son écran OLED. À <strong>36,0 °C</strong>, la sortie <code>EAU FROIDE</code> est encore active (LED bleue).</p>
+        </div>
+      </div>
+      <div class="card proof-item reveal">
+        <div>
+          <img src="essai-tiede-36-1.jpg" alt="Essai sur banc de chauffe : 36,1 °C affichés, LED verte allumée" class="proof-img">
+          <span class="badge badge-green" style="margin-bottom: 8px;">Essai réel • Cas 2</span>
+          <h4>Bascule vers eau tiède : 36,1 °C affichés, LED verte</h4>
+          <p>À <strong>36,1 °C</strong>, la LED verte (<code>EAU TIEDE</code>) remplace la bleue : le seuil bas réel se situe entre 36,0 et 36,1 °C affichés, pour 36,0 °C visés.</p>
+        </div>
+      </div>
+      <div class="card proof-item reveal">
+        <div>
+          <img src="essai-tiede-38-0.jpg" alt="Essai sur banc de chauffe : 38,0 °C affichés, LED verte allumée" class="proof-img">
+          <span class="badge badge-green" style="margin-bottom: 8px;">Essai réel • Cas 3</span>
+          <h4>Plage nominale : 38,0 °C affichés, LED verte</h4>
+          <p>À <strong>38,0 °C</strong>, seule la LED verte est allumée, ce qui confirme la zone tiède (36 à 39 °C).</p>
+        </div>
+      </div>
+      <div class="card proof-item reveal">
+        <div>
+          <img src="essai-chaude-39-0.jpg" alt="Essai sur banc de chauffe : 39,0 °C affichés, LED rouge allumée" class="proof-img">
+          <span class="badge badge-amber" style="margin-bottom: 8px;">Essai réel • Cas 4</span>
+          <h4>Eau chaude : 39,0 °C affichés, LED rouge</h4>
+          <p>À <strong>39,0 °C</strong>, la LED rouge (<code>EAU CHAUDE</code>) est allumée : le seuil haut réel se situe entre 38,0 et 39,0 °C affichés, pour 39,0 °C visés.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top: 24px;">
+      <span class="badge badge-navy">Synthèse des essais sur banc de chauffe</span>
+      <div class="table-wrap">
+        <table class="calc-table">
+          <thead>
+            <tr><th>Température affichée</th><th>LED allumée</th><th>État attendu</th><th>Conforme</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>36,0 °C</td><td>Bleue</td><td>Eau froide (&lt; 36 °C)</td><td>Oui (à la limite)</td></tr>
+            <tr><td>36,1 °C</td><td>Verte</td><td>Eau tiède</td><td>Oui</td></tr>
+            <tr><td>38,0 °C</td><td>Verte</td><td>Eau tiède</td><td>Oui</td></tr>
+            <tr><td>39,0 °C</td><td>Rouge</td><td>Eau chaude (&gt; 39 °C)</td><td>Oui</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 14px; color: var(--text-muted); margin-top: 14px; line-height: 1.55;">
+        <strong>Comparaison avec la simulation :</strong> en ISIS, les seuils étaient à 353 mV et 383 mV (soit environ 35,3 °C et 38,3 °C, écarts de −1,94 % et −1,79 %). Sur la carte réelle, le seuil bas bascule vers 36,0 à 36,1 °C affichés, dans la tolérance de ±5 % du cahier des charges.
+      </p>
+      <p style="font-size: 14px; color: var(--text-muted); margin-top: 10px; line-height: 1.55;">
+        <strong>Limites de ces essais (à compléter dans le DDV) :</strong> la température de référence est celle affichée par le banc, et non une mesure de la tension de sortie du LM35 ; le sens de variation de la température n'a pas été relevé ; le seuil haut est encadré entre 38,0 et 39,0 °C, sans point intermédiaire.
+      </p>
+    </div>
   </div>
 
   <section class="section-ice">

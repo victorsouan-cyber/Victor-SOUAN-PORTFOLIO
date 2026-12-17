@@ -5,12 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Compétence MANAGER — SOUAN Victor</title>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="logoGEII_retina.png" type="image/png">
+  <link rel="apple-touch-icon" href="logoGEII_retina.png">
   <link rel="stylesheet" href="style.css">
   <style>
     .hero-sub {
-      min-height: 280px !important;
-      padding: 70px 20px !important;
+      min-height: 260px !important;
+      padding: 64px 20px !important;
     }
+
+    .comp-tabs-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .comp-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .comp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      transition: 0.2s;
+    }
+
+    .comp-pill:hover { background: #ffffff; }
+
+    .comp-pill.active {
+      background: #1e293b;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(30, 41, 59, 0.25);
+    }
+
+    .pill-dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; }
+    .pill-dot.wip { background: #f59e0b; }
+
+    .pill-count {
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .comp-pill:not(.active) .pill-count { background: #e2e8f0; color: #475569; }
 
     .breadcrumb {
       display: inline-flex;
@@ -19,139 +73,111 @@
       text-decoration: none;
       color: var(--navy);
       font-weight: 600;
-      font-size: 14.5px;
-      margin-bottom: 24px;
-      padding: 8px 14px;
+      font-size: 14px;
+      padding: 9px 14px;
       background: var(--bg-ice);
-      border-radius: 8px;
+      border-radius: 10px;
       transition: 0.2s;
     }
 
-    .breadcrumb:hover {
-      background: var(--primary);
-      color: #ffffff;
+    .breadcrumb:hover { background: var(--primary); color: #ffffff; }
+
+    .crit-card {
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      border-left: 5px solid #1e293b;
     }
 
-    .overview {
-      margin-bottom: 44px;
-    }
-
-    .overview h2 {
-      color: var(--navy);
-      font-size: 22px;
-      margin: 10px 0 10px;
-    }
-
-    .overview p {
-      font-size: 14.5px;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    .crit {
-      display: grid;
-      grid-template-columns: 112px 1fr;
-      gap: 22px;
-      margin-bottom: 36px;
-    }
-
-    .crit-side {
-      text-align: center;
-      position: sticky;
-      top: 100px;
-      align-self: start;
-    }
-
-    .crit-code {
-      width: 86px;
-      height: 86px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #1e293b, #334155);
-      color: #ffffff;
+    .crit-top {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 700;
-      margin: 0 auto 10px;
-      box-shadow: 0 10px 24px rgba(30, 41, 59, 0.25);
-    }
-
-    .crit-body {
-      padding: 26px 28px;
-    }
-
-    .crit-body h2 {
-      color: var(--navy);
-      font-size: 20px;
-      margin: 8px 0 6px;
-      line-height: 1.35;
-    }
-
-    .crit-def {
-      font-size: 13.5px;
-      font-style: italic;
-      color: #64748b;
-      margin-bottom: 16px;
-    }
-
-    .crit-body p,
-    .crit-body li {
-      font-size: 14.5px;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    .crit-body ul {
-      padding-left: 18px;
-      margin-top: 8px;
-    }
-
-    .crit-body li {
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 8px;
     }
 
-    .tiles-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .tile {
-      background: var(--bg-ice);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      border-top: 3px solid var(--navy);
-    }
-
-    .tile strong {
-      display: block;
-      font-size: 20px;
-      color: var(--navy);
-    }
-
-    .tile span {
-      display: block;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .chips {
+    .crit-title-group {
       display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .crit-badge-code {
+      background: linear-gradient(135deg, #1e293b, #334155);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .crit-card h2 {
+      color: var(--navy);
+      font-size: 18.5px;
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .crit-bilan {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .mob-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mob-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+
+    .mob-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid #eef2f7;
+      margin-bottom: 8px;
     }
 
-    .chip {
-      font-size: 12px;
+    .mob-proj-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .mob-proj-title:hover { color: var(--primary); text-decoration: underline; }
+
+    .mob-points {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .mob-points li { margin-bottom: 4px; }
+    .mob-points li:last-child { margin-bottom: 0; }
+
+    .mob-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--bg-ice);
       color: var(--navy);
@@ -163,14 +189,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin: 10px 0 48px;
-    }
-
-    @media (max-width: 900px) {
-      .tiles-3 { grid-template-columns: 1fr; }
-      .crit { grid-template-columns: 1fr; }
-      .crit-side { position: static; display: flex; align-items: center; gap: 14px; text-align: left; }
-      .crit-code { margin: 0; width: 64px; height: 64px; font-size: 19px; flex: 0 0 auto; }
+      margin: 16px 0 48px;
     }
   </style>
 </head>
@@ -215,103 +234,129 @@
   <section class="hero hero-sub">
     <div class="hero-bar"></div>
     <h1>Compétence : MANAGER</h1>
-    <p>Critères G.1 à G.3 — Organisation d'équipe, communication, budget et éthique</p>
+    <p>Organiser, documenter et conduire un projet • Critères G.1 à G.3 (BUT 1)</p>
   </section>
 
   <div class="container">
-    <a href="competences.html" class="breadcrumb">← Retour au référentiel de compétences</a>
-
-    <div class="card overview reveal">
-      <span class="badge badge-navy">Compétence transversale • Savoir-être</span>
-      <h2>Piloter un projet en équipe et communiquer avec rigueur</h2>
-      <p>
-        Au-delà des calculs et du routage électronique, la SAÉ Thermomètre de bain (TDB-EQ43) mobilise des compétences organisationnelles et relationnelles : coordonner le travail à 4 sur un planning de 40 heures, tracer les révisions documentaires, respecter un budget strict et intégrer l'anglais technique.
-      </p>
+    <div class="comp-tabs-bar">
+      <a href="competences.html" class="breadcrumb">← Matrice &amp; Référentiel</a>
+      <div class="comp-pills">
+        <a href="comp-concevoir.html" class="comp-pill"><span class="pill-dot"></span> Concevoir <span class="pill-count">4/4</span></a>
+        <a href="comp-verifier.html" class="comp-pill"><span class="pill-dot wip"></span> Vérifier <span class="pill-count">2</span></a>
+        <a href="comp-manager.html" class="comp-pill active"><span class="pill-dot"></span> Manager <span class="pill-count">3/3</span></a>
+      </div>
     </div>
 
     <!-- G.1 -->
-    <section class="crit reveal" id="g1">
-      <div class="crit-side">
-        <div class="crit-code">G.1</div>
+    <article class="card crit-card reveal" id="g1">
+      <div class="crit-top">
+        <div class="crit-title-group">
+          <span class="crit-badge-code">G.1</span>
+          <h2>Rédiger et archiver des documents professionnels multilingues (Français, Anglais...)</h2>
+        </div>
         <span class="badge badge-green">Démontré</span>
       </div>
-      <div class="card crit-body">
-        <span class="badge badge-navy">Critère G.1</span>
-        <h2>Je rédige et archive différents documents professionnels établis dans différentes langues (Français, Anglais, Espagnol...)</h2>
-        <p class="crit-def">Documentation d'ingénierie, travail collaboratif et ouverture linguistique.</p>
+      <p class="crit-bilan">
+        <strong>Ce que je maîtrise :</strong> Structurer, versionner et relire des dossiers techniques en équipe, tout en exploitant et produisant des supports en anglais.
+      </p>
 
-        <ul>
-          <li><strong>Gestion documentaire et versionnage (Équipe 43) :</strong> Rédaction structurée, archivage et suivi des indices de révision du Dossier de Conception (passé de la rév. 2 à la rév. 3 après relecture croisée) et du Dossier de Fabrication (rév. 2).</li>
-          <li><strong>Usage de l'anglais technique :</strong> Lecture et extraction des paramètres électriques dans les datasheets constructeurs en anglais (LM35, MCP6002, 74HC02, LEDs), et préparation d'un support de présentation orale en <strong>Anglais</strong> autour de la formation BUT GEII.</li>
-          <li><strong>Portfolio multilingue :</strong> Structuration de ce site web avec versions en <strong>Français, Anglais et Espagnol</strong> pour valoriser mon profil auprès d'un public international.</li>
-        </ul>
+      <div class="mob-list">
+        <div class="mob-item">
+          <div class="mob-header">
+            <a href="sae-s1.html" class="mob-proj-title">SAÉ S1 — Thermomètre de bain (TDB-EQ43) ↗</a>
+            <span class="badge badge-blue">Semestre 1</span>
+          </div>
+          <ul class="mob-points">
+            <li>Suivi des révisions documentaires à 4 (DDC rév. 3, DDF rév. 2) et exploitation de datasheets constructeurs en anglais.</li>
+          </ul>
+          <div class="mob-tags">
+            <span class="tag">Versionnage DDC / DDF</span>
+            <span class="tag">Datasheets en anglais</span>
+          </div>
+        </div>
 
-        <div class="chips">
-          <span class="chip">DDC rév. 3 &amp; DDF rév. 2</span>
-          <span class="chip">Relecture croisée à 4</span>
-          <span class="chip">Datasheets &amp; Oral en Anglais</span>
-          <span class="chip">Ressources : Culture-Com &amp; Anglais</span>
+        <div class="mob-item">
+          <div class="mob-header">
+            <a href="index.html" class="mob-proj-title">Portfolio Web &amp; Communication Professionnelle ↗</a>
+            <span class="badge badge-blue">Semestre 1</span>
+          </div>
+          <ul class="mob-points">
+            <li>Développement et hébergement sur GitHub d'un portfolio trilingue (<strong>FR / EN / ES</strong>), rédaction d'un portrait journalistique (Culture-Com) et support de présentation orale en anglais.</li>
+          </ul>
+          <div class="mob-tags">
+            <span class="tag">Site FR / EN / ES</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">Expression écrite &amp; orale</span>
+          </div>
         </div>
       </div>
-    </section>
+    </article>
 
     <!-- G.2 -->
-    <section class="crit reveal" id="g2">
-      <div class="crit-side">
-        <div class="crit-code">G.2</div>
+    <article class="card crit-card reveal" id="g2">
+      <div class="crit-top">
+        <div class="crit-title-group">
+          <span class="crit-badge-code">G.2</span>
+          <h2>Effectuer des tâches administratives (commandes, devis, gestion d'un budget...)</h2>
+        </div>
         <span class="badge badge-green">Démontré</span>
       </div>
-      <div class="card crit-body">
-        <span class="badge badge-navy">Critère G.2</span>
-        <h2>J'effectue des tâches administratives (passer des commandes, demander un devis, gestion d'un budget...)</h2>
-        <p class="crit-def">Chiffrage des composants, nomenclature et suivi du planning.</p>
+      <p class="crit-bilan">
+        <strong>Ce que je maîtrise :</strong> Établir une nomenclature chiffrée (BOM), contrôler le respect d'un plafond budgétaire et suivre la charge horaire d'un projet.
+      </p>
 
-        <p>
-          Dans le cadre de la SAÉ S1, j'ai participé à la vérification de la nomenclature complète (BOM) et du chiffrage économique du thermomètre <code>TDB-EQ43</code> afin de garantir le respect des contraintes de coût et de délais :
-        </p>
-
-        <div class="tiles-3">
-          <div class="tile"><strong>7,01 € TTC</strong><span>Coût total estimé des composants</span></div>
-          <div class="tile"><strong>&lt; 20,00 €</strong><span>Plafond budgétaire du cahier des charges</span></div>
-          <div class="tile"><strong>40 heures</strong><span>Planning projet (avec 1 h de marge)</span></div>
-        </div>
-
-        <div class="chips">
-          <span class="chip">Nomenclature (BOM)</span>
-          <span class="chip">Respect du budget (−65 % sous le plafond)</span>
-          <span class="chip">Suivi de planning (PDP)</span>
+      <div class="mob-list">
+        <div class="mob-item">
+          <div class="mob-header">
+            <a href="sae-s1.html" class="mob-proj-title">SAÉ S1 — Thermomètre de bain (TDB-EQ43) ↗</a>
+            <span class="badge badge-blue">Semestre 1</span>
+          </div>
+          <ul class="mob-points">
+            <li>Vérification de la nomenclature complète et du chiffrage : coût total de <strong>7,01 € TTC</strong> pour un budget maximal autorisé de <strong>20,00 €</strong> (−65 %), sur un planning de <strong>40 heures</strong>.</li>
+          </ul>
+          <div class="mob-tags">
+            <span class="tag">Nomenclature (BOM)</span>
+            <span class="tag">Budget 7,01 € / 20 €</span>
+            <span class="tag">Planning 40 h</span>
+          </div>
         </div>
       </div>
-    </section>
+    </article>
 
     <!-- G.3 -->
-    <section class="crit reveal" id="g3">
-      <div class="crit-side">
-        <div class="crit-code">G.3</div>
+    <article class="card crit-card reveal" id="g3">
+      <div class="crit-top">
+        <div class="crit-title-group">
+          <span class="crit-badge-code">G.3</span>
+          <h2>Privilégier une démarche éthique (enjeux économiques, réglementaires, environnementaux)</h2>
+        </div>
         <span class="badge badge-green">Démontré</span>
       </div>
-      <div class="card crit-body">
-        <span class="badge badge-navy">Critère G.3</span>
-        <h2>Je privilégie une démarche éthique pour répondre aux enjeux économiques, réglementaires et environnementaux</h2>
-        <p class="crit-def">Éco-conception, sobriété matérielle et sécurité d'utilisation.</p>
+      <p class="crit-bilan">
+        <strong>Ce que je maîtrise :</strong> Intégrer dès la conception la sobriété matérielle, la conformité réglementaire (RoHS) et la sécurité de l'utilisateur final.
+      </p>
 
-        <ul>
-          <li><strong>Réduction des déchets électroniques :</strong> Choix d'une alimentation par accumulateur rechargeable <strong>LiPo 2S</strong> (autonomie supérieure à 24 h) plutôt que des piles alcalines jetables.</li>
-          <li><strong>Sobriété matière et optimisation PCB :</strong> Dimensionnement compact de la carte (<strong>100 × 60 mm</strong>) et mutualisation des fonctions (double AOP MCP6002 en un seul boîtier) pour limiter la surface de cuivre/époxy et le nombre de composants.</li>
-          <li><strong>Sécurité et réglementation :</strong> Sélection de composants conformes à la directive <strong>RoHS</strong> (sans plomb) et intégration d'une alerte visuelle claire à 39,0 °C pour prévenir tout risque de brûlure lors du bain.</li>
-        </ul>
-
-        <div class="chips">
-          <span class="chip">Batterie rechargeable LiPo 2S</span>
-          <span class="chip">Sobriété PCB (100 × 60 mm)</span>
-          <span class="chip">Conformité RoHS &amp; Sécurité</span>
+      <div class="mob-list">
+        <div class="mob-item">
+          <div class="mob-header">
+            <a href="sae-s1.html" class="mob-proj-title">SAÉ S1 — Thermomètre de bain (TDB-EQ43) ↗</a>
+            <span class="badge badge-blue">Semestre 1</span>
+          </div>
+          <ul class="mob-points">
+            <li>Alimentation par accumulateur rechargeable <strong>LiPo 2S</strong> (évitant les piles jetables), réduction de la surface PCB (100 × 60 mm) par mutualisation de boîtiers, composants sans plomb (<strong>RoHS</strong>) et alerte de température à 39 °C.</li>
+          </ul>
+          <div class="mob-tags">
+            <span class="tag">Batterie LiPo rechargeable</span>
+            <span class="tag">Sobriété PCB</span>
+            <span class="tag">Norme RoHS &amp; Sécurité</span>
+          </div>
         </div>
       </div>
-    </section>
+    </article>
 
     <div class="pager">
       <a href="comp-verifier.html" class="breadcrumb">← Vérifier</a>
-      <a href="competences.html" class="breadcrumb">Retour au référentiel →</a>
+      <a href="competences.html" class="breadcrumb">Retour à la matrice →</a>
     </div>
   </div>
 
