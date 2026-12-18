@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parcours, Outils &amp; CV — SOUAN Victor</title>
+  <link rel="icon" href="logoGEII_retina.png" type="image/png">
+  <meta name="description" content="Parcours, outils et CV de Victor Souan : lycée, expériences, athlétisme et environnement technique.">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero-sub {
+      min-height: 280px !important;
+      padding: 70px 20px !important;
+    }
+
+    .v-timeline {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto 48px;
+      padding-left: 34px;
+    }
+
+    .v-timeline::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 6px;
+      bottom: 6px;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--primary), var(--navy));
+      border-radius: 4px;
+    }
+
+    .v-item {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .v-dot {
+      position: absolute;
+      left: -31px;
+      top: 22px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 4px solid #ffffff;
+      box-shadow: 0 0 0 3px rgba(2, 155, 223, 0.25);
+    }
+
+    .v-item.current .v-dot {
+      background: var(--navy);
+      box-shadow: 0 0 0 4px rgba(23, 37, 84, 0.25);
+    }
+
+    .v-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .v-item h3 {
+      font-size: 19px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .v-place {
+      font-size: 14px;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+
+    .v-item p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .tool-card {
+      --accent: var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-top: none;
+      border-left: 5px solid var(--accent);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tool-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.10); }
+    .tool-card.lab { --accent: #f59e0b; }
+    .tool-card.calc { --accent: #10b981; }
+    .tool-card.dev { --accent: var(--navy); }
+
+    .tool-head { display: flex; align-items: center; gap: 14px; }
+    .tool-icon {
+      flex: 0 0 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: #f1f5f9;
+      background: color-mix(in srgb, var(--accent) 14%, white);
+    }
+    .tool-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .tool-card h3 { color: var(--navy); font-size: 18px; margin: 2px 0 0; }
+    .tool-card p { font-size: 14px; color: var(--text-muted); line-height: 1.55; margin: 0; }
+    .tool-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .tool-pill {
+      background: #f8fafc;
+      color: var(--navy);
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .platform-card {
+      max-width: 820px;
+      margin: 0 auto 32px;
+      border-left: 6px solid var(--navy);
+    }
+
+    .platform-card h3 {
+      color: var(--navy);
+      font-size: 20px;
+      margin: 8px 0 10px;
+    }
+
+    .platform-card p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .cv-banner {
+      max-width: 820px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #f8fafc 0%, #e7f5fc 100%);
+      border-left: 6px solid var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .tools-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">
+      <img src="logoGEII_retina.png" alt="Logo GEII IUT de Bordeaux" class="brand-logo">
+      <span>SOUAN Victor</span>
+    </a>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li>
+          <a href="projets.html">Projets &amp; SAÉ ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="projets.html">Tous les projets</a></li>
+            <li><a href="sae-s1.html">SAÉ S1 — Thermomètre de bain</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="competences.html">Compétences ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="competences.html">Vue d'ensemble</a></li>
+            <li><a href="comp-concevoir.html">Concevoir (C.1 à C.4)</a></li>
+            <li><a href="comp-verifier.html">Vérifier (V.1 à V.2)</a></li>
+            <li><a href="comp-manager.html">Manager (G.1 à G.3)</a></li>
+          </ul>
+        </li>
+        <li><a href="parcours.html" class="active">Parcours &amp; CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="lang-switch">
+          <a href="index.html" class="active-lang">FR</a>
+          <a href="index-en.html">EN</a>
+          <a href="index-es.html">ES</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero hero-sub">
+    <div class="hero-bar"></div>
+    <h1>Parcours, Outils &amp; CV</h1>
+    <p>Formation académique, environnement technique et expériences de terrain</p>
+  </section>
+
+  <div class="container">
+    <h2 class="section-title reveal">Mon parcours</h2>
+
+    <div class="v-timeline">
+      <div class="v-item current reveal">
+        <div class="v-dot"></div>
+        <div class="card">
+          <div class="v-date">Depuis septembre 2026 • En cours</div>
+          <h3>BUT Génie Électrique et Informatique Industrielle</h3>
+          <div class="v-place">IUT de Bordeaux — Site de Gradignan (33)</div>
+          <p>Bases en électronique analogique et numérique, informatique industrielle, mesures et énergie. Objectif : le parcours <strong>Électricité et Maîtrise de l'Énergie (EME)</strong> en 2e année.</p>
+        </div>
+      </div>
+
+      <div class="v-item reveal">
+        <div class="v-dot"></div>
+        <div class="card">
+          <div class="v-date">Étés 2025 &amp; 2026</div>
+          <h3>Conducteur de tracteur et plateau viticole</h3>
+          <div class="v-place">Vignobles en Entre-deux-Mers (33)</div>
+          <p>Conduite d'engins et transport de vendanges : rigueur, respect des délais, autonomie, sécurité et contrôles préventifs quotidiens.</p>
+        </div>
+      </div>
+
+      <div class="v-item reveal">
+        <div class="v-dot"></div>
+        <div class="card">
+          <div class="v-date">2023 – 2026 • Diplôme obtenu</div>
+          <h3>Baccalauréat général — Mention Bien</h3>
+          <div class="v-place">Lycée Jean Renou — La Réole (33)</div>
+          <p>Spécialités <strong>Mathématiques</strong> et <strong>Physique-Chimie</strong>. Engagements : délégué de classe, conseil d'administration, conseil départemental jeune. Stage d'observation de 2de à La Poste.</p>
+        </div>
+      </div>
+
+      <div class="v-item reveal">
+        <div class="v-dot"></div>
+        <div class="card">
+          <div class="v-date">Jusqu'en 2023 • Diplôme obtenu</div>
+          <h3>Diplôme national du brevet — Mention Très Bien</h3>
+          <div class="v-place">Collège Robert Barrière — Sauveterre-de-Guyenne (33)</div>
+          <p>Stage d'observation de 3e au Stade langonnais athlétisme.</p>
+        </div>
+      </div>
+
+      <div class="v-item reveal">
+        <div class="v-dot"></div>
+        <div class="card">
+          <div class="v-date">Depuis 2014 • Sport &amp; bénévolat</div>
+          <h3>Athlétisme en compétition</h3>
+          <div class="v-place">Compétition et vie associative</div>
+          <p>Course sur route, demi-fond et trail (5 km / 10 km) : persévérance et gestion de l'effort. Bénévole au balisage d'épreuves locales (Course de la Saint-Clair).</p>
+        </div>
+      </div>
+
+      <div class="v-item reveal">
+        <div class="v-dot"></div>
+        <div class="card">
+          <div class="v-date">Compétences complémentaires</div>
+          <h3>Langues et permis</h3>
+                    <p>Anglais A2 · Espagnol A2 · Permis B.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <h2 class="section-title reveal">Mes outils &amp; Environnement technique</h2>
+    <div class="tools-grid">
+      <div class="card tool-card  reveal">
+        <div class="tool-head">
+          <div class="tool-icon" aria-hidden="true">📐</div>
+          <div>
+            <span class="tool-label">Conception &amp; CAO</span>
+            <h3>Électronique &amp; Design</h3>
+          </div>
+        </div>
+        <p>Schémas, simulation, routage de PCB et dessin vectoriel.</p>
+        <div class="tool-tags">
+            <span class="tool-pill">Proteus ISIS</span>
+            <span class="tool-pill">Proteus ARES</span>
+            <span class="tool-pill">Inkscape</span>
+        </div>
+      </div>
+
+      <div class="card tool-card lab reveal">
+        <div class="tool-head">
+          <div class="tool-icon" aria-hidden="true">🔬</div>
+          <div>
+            <span class="tool-label">Laboratoire GEII</span>
+            <h3>Instrumentation &amp; Mesure</h3>
+          </div>
+        </div>
+        <p>Relevés de signaux, vérification de seuils et tests de continuité.</p>
+        <div class="tool-tags">
+            <span class="tool-pill">Oscilloscope numérique</span>
+            <span class="tool-pill">GBF</span>
+            <span class="tool-pill">Multimètre</span>
+            <span class="tool-pill">Alimentation stabilisée</span>
+        </div>
+      </div>
+
+      <div class="card tool-card calc reveal">
+        <div class="tool-head">
+          <div class="tool-icon" aria-hidden="true">📊</div>
+          <div>
+            <span class="tool-label">Calcul &amp; Analyse</span>
+            <h3>Mathématiques &amp; Données</h3>
+          </div>
+        </div>
+        <p>Calculs, résolutions et tracés de courbes, tableaux de données et graphiques.</p>
+        <div class="tool-tags">
+            <span class="tool-pill">Maple</span>
+            <span class="tool-pill">Excel</span>
+        </div>
+      </div>
+
+      <div class="card tool-card dev reveal">
+        <div class="tool-head">
+          <div class="tool-icon" aria-hidden="true">💻</div>
+          <div>
+            <span class="tool-label">Code &amp; Ingénierie</span>
+            <h3>Développement &amp; Bureautique</h3>
+          </div>
+        </div>
+        <p>Développement web, gestion de versions, programmation embarquée et dossiers d'ingénierie.</p>
+        <div class="tool-tags">
+            <span class="tool-pill">HTML / CSS / JS</span>
+            <span class="tool-pill">VS Code</span>
+            <span class="tool-pill">GitHub Pages</span>
+            <span class="tool-pill">C / Arduino IDE</span>
+            <span class="tool-pill">Google Workspace</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card platform-card reveal" id="plateforme">
+      <span class="badge badge-navy">Choix technique du Portfolio</span>
+      <h3>Pourquoi un site codé en HTML / CSS / JS sur GitHub Pages ?</h3>
+      <p>J'ai codé ce portfolio sous <strong>Visual Studio Code</strong> et je l'héberge sur <strong>GitHub Pages</strong> plutôt que sur un éditeur visuel : arborescence claire, sans publicité, rapide sur mobile, et mise en pratique directe de la programmation et de la gestion de versions.</p>
+    </div>
+
+    <div class="card cv-banner reveal">
+      <div>
+        <span class="badge badge-blue">Curriculum Vitae</span>
+        <h3 style="color: var(--navy); font-size: 21px; margin-top: 6px;">Consulter ou télécharger mon CV complet</h3>
+        <p style="font-size: 14.5px; color: var(--text-muted); margin-top: 4px;">Format PDF à jour (Formation BUT GEII, compétences techniques et expériences).</p>
+      </div>
+      <a href="https://drive.google.com/file/d/1WzoYddrsvxdekkOzyr0ID587YM53Q3Lj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-navy">
+        📄 Ouvrir mon CV (PDF) ↗
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-card">
+      <h3 style="font-size: 21px;">Victor Souan — Portfolio BUT GEII</h3>
+      <p style="font-size: 14.5px; color: #bae6fd;">IUT de Bordeaux • Site de Gradignan</p>
+      <div class="footer-actions">
+        <a href="mailto:victor.souan@etu.u-bordeaux.fr" class="footer-btn btn-mail">✉️ victor.souan@etu.u-bordeaux.fr</a>
+        <button class="footer-btn btn-in" data-copy-email="victor.souan@etu.u-bordeaux.fr">📋 Copier l'email</button>
+        <a href="https://www.linkedin.com/in/victor-souan/" target="_blank" rel="noopener noreferrer" class="footer-btn btn-in">LinkedIn ↗</a>
+      </div>
+      <p style="font-size: 13px; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 16px;">© 2026 Victor Souan — Tous droits réservés</p>
+    </div>
+  </footer>
+
+  <button id="backToTop" title="Haut de page">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
