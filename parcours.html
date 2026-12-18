@@ -82,51 +82,164 @@
       line-height: 1.55;
     }
 
+    .tools-intro {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      text-align: center;
+    }
+
+    .tools-eyebrow {
+      display: inline-block;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .tools-intro h2 {
+      color: var(--navy);
+      font-size: clamp(25px, 3vw, 34px);
+      line-height: 1.2;
+      margin: 0 0 10px;
+    }
+
+    .tools-intro p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
     .tools-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
       margin-bottom: 32px;
+      align-items: stretch;
     }
 
     .tool-card {
-      border-top: 4px solid var(--primary);
+      --tool-accent: var(--primary);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #dbe7f0;
+      border-top: 4px solid var(--tool-accent);
+      border-radius: 16px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 20px;
+      padding: 24px;
+      min-height: 390px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .055);
+      transition: transform .2s ease, box-shadow .2s ease;
     }
 
-    .tool-card.lab { border-top-color: #f59e0b; }
-    .tool-card.dev { border-top-color: var(--navy); }
+    .tool-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, .1);
+    }
+
+    .tool-card.lab { --tool-accent: #d97706; }
+    .tool-card.dev { --tool-accent: var(--navy); }
+
+    .tool-card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .tool-index {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 12px;
+      color: var(--tool-accent);
+      background: color-mix(in srgb, var(--tool-accent) 10%, white);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .tool-kicker {
+      display: block;
+      color: var(--tool-accent);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .09em;
+      line-height: 1.4;
+      margin: 1px 0 5px;
+      text-transform: uppercase;
+    }
 
     .tool-card h3 {
       color: var(--navy);
-      font-size: 18px;
-      margin: 10px 0 14px;
+      font-size: 19px;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .tool-desc {
+      min-height: 48px;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.55;
+      margin: -4px 0 0;
     }
 
     .tool-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin: -4px 0 0;
     }
 
     .tool-pill {
-      background: #f1f5f9;
-      color: var(--navy);
-      border: 1px solid #cbd5e1;
-      padding: 5px 11px;
+      background: #f8fafc;
+      color: #233451;
+      border: 1px solid #d6e0ea;
+      padding: 6px 10px;
       border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 650;
     }
 
-    .tool-card p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
+    .tool-application {
+      margin-top: auto;
+      padding: 14px 15px;
+      border-radius: 11px;
+      background: #f7fafc;
+      border-left: 3px solid var(--tool-accent);
     }
+
+    .tool-application strong {
+      display: block;
+      color: var(--tool-accent);
+      font-size: 10.5px;
+      letter-spacing: .08em;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    .tool-application p {
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .tool-application a {
+      display: inline-block;
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 9px;
+      text-decoration: none;
+    }
+
+    .tool-application a:hover { color: var(--primary); }
 
     .platform-card {
       max-width: 820px;
@@ -158,8 +271,14 @@
       gap: 20px;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 980px) {
+      .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
       .tools-grid { grid-template-columns: 1fr; }
+      .tool-card { min-height: 0; padding: 21px; }
+      .tool-desc { min-height: 0; }
     }
   </style>
 </head>
@@ -272,49 +391,47 @@
 
     </div>
 
-    <h2 class="section-title reveal">Mes outils &amp; Environnement technique</h2>
-    <div class="tools-grid">
-      <div class="card tool-card reveal">
-        <div>
-          <span class="badge badge-blue">Conception &amp; CAO</span>
-          <h3>Électronique &amp; Design</h3>
-          <div class="tool-tags">
-            <span class="tool-pill">Proteus ISIS</span>
-            <span class="tool-pill">Proteus ARES</span>
-            <span class="tool-pill">Inkscape</span>
-          </div>
+    <div class="tools-intro reveal">
+      <span class="tools-eyebrow">Mon environnement de travail</span>
+      <h2 id="tools-title">Du schéma à la validation</h2>
+      <p>J’utilise des outils complémentaires pour concevoir une solution, la tester en laboratoire et présenter clairement le résultat.</p>
+    </div>
+    <div class="tools-grid" aria-labelledby="tools-title">
+      <article class="card tool-card reveal">
+        <div class="tool-card-header">
+          <span class="tool-index" aria-hidden="true">01</span>
+          <div><span class="tool-kicker">Conception &amp; CAO</span><h3>Électronique et cartes</h3></div>
         </div>
-        <p>Schémas, simulation, routage de PCB et dessin vectoriel.</p>
-      </div>
+        <p class="tool-desc">Je passe du schéma électrique à la simulation, puis au routage du circuit imprimé.</p>
+        <div class="tool-tags" aria-label="Outils de conception">
+          <span class="tool-pill">Proteus ISIS</span><span class="tool-pill">Proteus ARES</span><span class="tool-pill">Inkscape</span>
+        </div>
+        <div class="tool-application"><strong>Mis en pratique</strong><p>Conception et routage de la carte du thermomètre de bain.</p><a href="sae-s1.html">Voir le projet SAÉ S1 ↗</a></div>
+      </article>
 
-      <div class="card tool-card lab reveal">
-        <div>
-          <span class="badge badge-amber">Laboratoire GEII</span>
-          <h3>Instrumentation &amp; Mesure</h3>
-          <div class="tool-tags">
-            <span class="tool-pill">Oscilloscope numérique</span>
-            <span class="tool-pill">GBF</span>
-            <span class="tool-pill">Multimètre</span>
-            <span class="tool-pill">Alimentation stabilisée</span>
-          </div>
+      <article class="card tool-card lab reveal">
+        <div class="tool-card-header">
+          <span class="tool-index" aria-hidden="true">02</span>
+          <div><span class="tool-kicker">Laboratoire GEII</span><h3>Mesure et instrumentation</h3></div>
         </div>
-        <p>Relevés de signaux, vérification de seuils et tests de continuité.</p>
-      </div>
+        <p class="tool-desc">Je relève des signaux et vérifie le comportement d’un montage et de ses seuils.</p>
+        <div class="tool-tags" aria-label="Équipements de laboratoire">
+          <span class="tool-pill">Oscilloscope</span><span class="tool-pill">GBF</span><span class="tool-pill">Multimètre</span><span class="tool-pill">Alimentation stabilisée</span>
+        </div>
+        <div class="tool-application"><strong>Mis en pratique</strong><p>Tests des trois états du thermomètre sur banc de chauffe.</p><a href="sae-s1.html#essais">Voir les essais ↗</a></div>
+      </article>
 
-      <div class="card tool-card dev reveal">
-        <div>
-          <span class="badge badge-navy">Code &amp; Ingénierie</span>
-          <h3>Développement &amp; Bureautique</h3>
-          <div class="tool-tags">
-            <span class="tool-pill">HTML / CSS / JS</span>
-            <span class="tool-pill">VS Code</span>
-            <span class="tool-pill">GitHub Pages</span>
-            <span class="tool-pill">C / Arduino IDE</span>
-            <span class="tool-pill">Google Workspace</span>
-          </div>
+      <article class="card tool-card dev reveal">
+        <div class="tool-card-header">
+          <span class="tool-index" aria-hidden="true">03</span>
+          <div><span class="tool-kicker">Code &amp; documentation</span><h3>Développement et outils numériques</h3></div>
         </div>
-        <p>Développement web, gestion de versions, programmation embarquée et dossiers d'ingénierie.</p>
-      </div>
+        <p class="tool-desc">Je crée des pages web, découvre la programmation embarquée et prépare des documents de projet.</p>
+        <div class="tool-tags" aria-label="Outils de développement et de documentation">
+          <span class="tool-pill">HTML / CSS / JS</span><span class="tool-pill">VS Code</span><span class="tool-pill">GitHub Pages</span><span class="tool-pill">C / Arduino IDE</span><span class="tool-pill">Google Workspace</span>
+        </div>
+        <div class="tool-application"><strong>Mis en pratique</strong><p>Portfolio codé en HTML, CSS et JavaScript, puis publié sur GitHub Pages.</p><a href="#plateforme">Découvrir ce choix technique ↓</a></div>
+      </article>
     </div>
 
     <div class="card platform-card reveal" id="plateforme">
